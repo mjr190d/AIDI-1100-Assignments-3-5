@@ -1,18 +1,39 @@
 # AGENTS.md
 
-Course project for AIDI-1100: Queens home-sale classifier, built across Assignments 3, 4 and 5.
+Course project for AIDI-1100 (instructor: Bipin). Given a Queens address and a proposed sale date, predict whether the sale will be above the ZIP median of the preceding 12 months. One project across Assignments 3, 4 and 5.
 
-> Harness is still being built. Until it is, follow this file only.
-
-## Where things are
-- `harness/` — the harness: stages, skills, checks, glossary. **Read `harness/README.md` first.**
-- `projects/assignment-N/` — one folder per assignment. `brief.md` is the instructor's spec (read-only). The submission file (`A3.md`, …) lives beside it.
-- `data/raw/` — 2024 + 2025 Queens sales workbooks and PLUTO 24v2 CSV. Shared by all assignments. Gitignored; never edit raw files.
+## Start here (every session)
+1. Read [`harness/voice.md`](harness/voice.md): how to talk to the user.
+2. Read [`GLOSSARY.md`](GLOSSARY.md): use its terms exactly.
+3. Find the current assignment below, then open **only** the stage contract its route names.
 
 ## Current focus
-- Assignment 3 (`projects/assignment-3/`). Assignments 4 and 5 are not started.
+**Assignment 3**: harness, research decisions, features. No model code. Submission: [`projects/assignment-3/A3.md`](projects/assignment-3/A3.md). Brief: [`projects/assignment-3/brief.md`](projects/assignment-3/brief.md).
+**Current stage: [02_design](harness/stages/02_design/CONTEXT.md)** (Part 2 drafted; Parts 3–4 next). Update this line when a stage ends.
+
+## Routes
+| Work | Stages, in order | Ends with |
+|---|---|---|
+| **A3** · framing, decisions, features | [01_understand](harness/stages/01_understand/CONTEXT.md) → [02_design](harness/stages/02_design/CONTEXT.md) | `uv run python harness/checks/a3_check.py` passes, then the user reads `A3.md` |
+| A4 · training pipeline, experiments | [03_build](harness/stages/03_build/CONTEXT.md) → [04_validate](harness/stages/04_validate/CONTEXT.md) | Not started |
+| A5 · FastAPI serving, ETL | [03_build](harness/stages/03_build/CONTEXT.md) → [04_validate](harness/stages/04_validate/CONTEXT.md) | Not started |
+| Change the harness itself | [`harness/README.md`](harness/README.md) | `doc-check` skill |
+
+## Where things are
+| Path | What |
+|---|---|
+| `harness/` | Stages, checks, voice, references. Map: [`harness/README.md`](harness/README.md) |
+| `harness/references/lectures/` | Bipin's last 3 lectures. Read its README before planning or changing the harness |
+| `harness/references/pluto-data-dictionary.md` | PLUTO columns. Use it instead of the PDF |
+| `.claude/skills/` | Skills (list in `harness/README.md`) |
+| `projects/assignment-N/` | `brief.md` (read-only) and the submission (`A3.md`, …) |
+| `data/raw/` | Sales workbooks + PLUTO 24v2. Gitignored; never edit |
 
 ## Rules
-- Python via `uv` (`uv run ...`, `uv add ...`). Python 3.12.
-- Don't read `pluto_24v2.csv` whole into context (368 MB); query it with code.
-- The user makes the decisions; ask before choosing anything that goes into a submission.
+- **The user decides.** Act on routine work. Ask before anything that goes into a submission (`human-call` skill).
+- Plans: 3–5 bullets, then work.
+- Python via `uv` (`uv run …`). Python 3.12.
+- Never load `pluto_24v2.csv` (368 MB) into context; query it with code.
+- Submissions are jot notes in the user's words, at most 4 per decision.
+- Commit at meaningful checkpoints (end of a stage), not after every edit.
+- At about 60% context, run `handoff` and start a fresh session.

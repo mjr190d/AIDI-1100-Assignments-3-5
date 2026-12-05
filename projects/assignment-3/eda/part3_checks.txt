@@ -1,0 +1,49 @@
+## Class balance
+all 0.536 · H1 0.541 · H2 0.531
+ZIPs: 59 · share of 1s by ZIP, 10th–90th pct: [0.49, 0.58]
+
+## Missing or zero (labelled rows)
+lotarea: missing 0, zero 0
+bldgarea: missing 0, zero 33
+numfloors: missing 40, zero 0
+unitsres: missing 0, zero 34
+yearbuilt: missing 0, zero 35
+lotfront: missing 0, zero 5
+assesstot: missing 0, zero 6
+
+## Skew and extremes
+lotarea: skew 14.6, p1 1225, median 2860, p99 10859, max 12253428
+bldgarea: skew 14.5, p1 724, median 1600, p99 4647, max 1600000
+assesstot: skew 14.4, p1 26220, median 51240, p99 150274, max 20473073
+age: skew -1.3, p1 7, median 90, p99 124, max 155
+numfloors: skew -0.2, p1 1, median 2, p99 3, max 4
+unitsres: skew 14.5, p1 1, median 1, p99 3, max 1887
+sale price: p1 164650.00000000003 median 900000.0 p99 2450000.0 max 8500000.0 · under $100k: 41
+
+## Drift H1 → H2 (PSI; <0.1 stable, 0.1–0.25 watch, >0.25 shifted)
+lotarea: 0.007
+bldgarea: 0.007
+age: 0.007
+numfloors: 0.001
+unitsres: 0.001
+assesstot: 0.004
+bldgclass: 0.006
+zip: 0.028
+comp_median: 0.269
+
+## Correlation (Spearman) among numeric candidates
+lotarea ~ lotfront: 0.91
+bldgarea ~ resarea: 0.90
+lotarea ~ builtfar: -0.71
+
+## Single-feature signal (Spearman with label)
+lotarea: 0.249
+bldgarea: 0.385
+resarea: 0.397
+numfloors: 0.122
+unitsres: 0.239
+age: -0.107
+assesstot: 0.297
+lotfront: 0.251
+builtfar: 0.058
+comp_median: -0.018

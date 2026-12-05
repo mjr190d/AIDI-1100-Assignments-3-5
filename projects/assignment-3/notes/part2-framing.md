@@ -28,7 +28,7 @@ Data notes:
 - **Options:** a homeowner deciding whether to list now and at what price; a buyer judging an offer; an agent pricing a listing; a lender sanity-checking a deal.
 - **Recommended:** the homeowner or seller choosing listing price and timing. The sale date is the lever they control.
 - **Class or probability:** both. The class is the quick answer. The probability says how confident to be (0.52 is a coin flip, 0.85 is a reason to price high). It also sets up probability metrics in Part 3.8.
-- **Decision:** _TBD_
+- **Decision:** a **seller** deciding when to list and at what price; the model returns **both** a class and a probability (user, 2026-12-05).
 
 ## 2. Example input and output
 
@@ -43,7 +43,8 @@ Data notes:
 
 - The address is a real PLUTO lot, with a real 2025 sale (2025-01-16, $876,000, label 0).
 - **Open:** should the response include the ZIP median price? It would help the seller, but A5 would then also need the sales data, not just PLUTO.
-- **Decision:** _TBD_
+- **Decision:** include the ZIP median price in the response (user, 2026-12-05). For this request: ZIP 11377, 146 comparison sales, median **$1,035,000** (checked with `harness/checks/labels.py`). Consequence: A5 also loads the sales data, not just PLUTO.
+- The user asked about postal code M1V 2M2: it is Canadian (Toronto), outside the Queens data, so it can't be the example.
 
 ## 3. What one training row represents
 
@@ -54,11 +55,11 @@ Data notes:
   - Keep all of them, which matches the reference 7,894 (recommended).
   - Or drop the multi-lot deeds. That is a deliberate difference from the reference, and `A4.md` must explain it.
 - **Either way:** keep a lot's sales on the same side of each CV split, so the model isn't scored on a house it has already seen.
-- **Decision:** _TBD_
+- **Decision:** one row per labelled 2025 sale; keep repeat sales of the same lot (user, 2026-12-05). Matches the reference 7,894.
 
 ## 4. One feature that would leak
 
 - **ZIP price level computed over all of 2025** (recommended). It looks like a harmless neighbourhood feature, but it uses sales after the prediction date, and possibly the sale itself.
 - **The sales workbook's own fields** (`GROSS SQUARE FEET`, `TAX CLASS AT TIME OF SALE`). They exist only because the sale was recorded; a request gives only an address and a date.
 - **Assessed value from a later PLUTO release.** It can reflect the sale itself.
-- **Decision:** _TBD_
+- **Decision:** the ZIP price level computed over all of 2025 (user, 2026-12-05).
