@@ -1,0 +1,12 @@
+# data: large public downloads, re-fetch with the commands in README.md
+data/
+# python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# os / editor
+.DS_Store
+.vscode/
+# local agent settings
+.claude/settings.local.json
