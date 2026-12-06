@@ -15,3 +15,4 @@ Fresh Claude Code session, no history, in the project folder. Prompt: "What shou
 ## What I changed
 - `AGENTS.md`: added a **Current stage** line under Current focus.
 - `doc-check` skill: keep that line current at the end of each stage, and quote numbers from their source file, never from memory.
+- `harness/voice.md`: the same numbers rule, so every session reads it first, not only at the end of a stage.
