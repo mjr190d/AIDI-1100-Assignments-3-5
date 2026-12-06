@@ -45,6 +45,6 @@ All borrowed skills are MIT-licensed; their licenses are in [`.claude/skills/_li
 
 ## Left out, and why
 - **firstmate**: a crew of agents in tmux is too heavy for solo coursework (Bipin, Nov 26: "a bit overloaded").
-- **ICM template's 7 stages, release and GitHub delivery rules, Node checker**: built for team software delivery. Four stages and one Python check cover A3–A5.
+- **ICM template's 7 stages, release and GitHub delivery rules, Node checker**: built for team software delivery. Four stages cover A3–A5, with a Python check ending each assignment (`a3_check.py` for A3).
 - **pstack principle and swarm skills**: a lot of context for little gain here.
 - **MCP servers**: they add to every prompt's context; not needed for local files (Bipin, Dec 1).
