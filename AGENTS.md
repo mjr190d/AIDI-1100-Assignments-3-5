@@ -9,7 +9,7 @@ Course project for AIDI-1100 (instructor: Bipin). Given a Queens address and a p
 
 ## Current focus
 **Assignment 3**: harness, research decisions, features. No model code. Submission: [`projects/assignment-3/A3.md`](projects/assignment-3/A3.md). Brief: [`projects/assignment-3/brief.md`](projects/assignment-3/brief.md).
-**Current stage: [02_design](harness/stages/02_design/CONTEXT.md)** (A3 Parts 1–4 drafted and the check passes; the user is reviewing before submitting). Update this line when a stage ends.
+**Current stage: [02_design](harness/stages/02_design/CONTEXT.md)** (A3 done: check passes, submitted 2026-12-05. A4 not started; it begins at 03_build). Update this line when a stage ends.
 
 ## Routes
 | Work | Stages, in order | Ends with |
