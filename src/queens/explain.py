@@ -4,7 +4,8 @@
 
 - SHAP (CatBoost's own TreeSHAP) on the Development period: mean |SHAP| per feature, and
   whether higher values push the probability up or down (Spearman of value vs SHAP).
-- Class share per split, and PSI of key features between Jan-Jun and Jul-Dec.
+- Class share per split, PSI of key features between Jan-Jun and Jul-Dec, and the
+  typical ZIP median price in each half.
   PSI reads features only, never labels or predictions.
 Writes lab/final/explain.json.
 """
@@ -66,6 +67,9 @@ def main() -> None:
         "class_share": {"development": float(dev["label"].mean()),
                         "holdout": float(hold["label"].mean())},
         "psi_jan_jun_vs_jul_dec": {f: psi(dev[f], hold[f]) for f in PSI_FEATURES},
+        # Which way the ZIP median shift went (A4.md Part 4 item 5).
+        "median_zip_median_price": {"development": float(dev["zip_median_price"].median()),
+                                    "holdout": float(hold["zip_median_price"].median())},
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2))

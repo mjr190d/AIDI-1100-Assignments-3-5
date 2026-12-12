@@ -55,5 +55,9 @@
     "bldgarea": 0.0084155307848541,
     "assesstot": 0.004141985479729242,
     "building_age": 0.005771744315698266
+  },
+  "median_zip_median_price": {
+    "development": 878000.0,
+    "holdout": 915000.0
   }
 }
