@@ -1,0 +1,88 @@
+{
+  "run": "c2_logreg_no_log",
+  "compares_to": "r1_logreg",
+  "mean_brier": 0.20065668976701218,
+  "std_brier": 0.003887872476790224,
+  "mean_roc_auc": 0.7519622484598695,
+  "folds": [
+    {
+      "test_month": 3,
+      "n_train": 1233,
+      "n_test": 581,
+      "dropped_repeat_lots": 6,
+      "brier": 0.20650761649385865,
+      "roc_auc": 0.7357381140950873
+    },
+    {
+      "test_month": 4,
+      "n_train": 1820,
+      "n_test": 624,
+      "dropped_repeat_lots": 5,
+      "brier": 0.19761796243000548,
+      "roc_auc": 0.7594410679964677
+    },
+    {
+      "test_month": 5,
+      "n_train": 2449,
+      "n_test": 640,
+      "dropped_repeat_lots": 22,
+      "brier": 0.19669708566760952,
+      "roc_auc": 0.7634330783091602
+    },
+    {
+      "test_month": 6,
+      "n_train": 3111,
+      "n_test": 607,
+      "dropped_repeat_lots": 32,
+      "brier": 0.20180409447657513,
+      "roc_auc": 0.7492367334387628
+    }
+  ],
+  "best_params": {
+    "log_columns": [],
+    "C": 1.0
+  },
+  "n_tuning_trials": 6,
+  "tuning_trials": [
+    {
+      "params": {
+        "C": 0.01
+      },
+      "mean_brier": 0.21757408102304396
+    },
+    {
+      "params": {
+        "C": 0.1
+      },
+      "mean_brier": 0.2024130969214586
+    },
+    {
+      "params": {
+        "C": 1.0
+      },
+      "mean_brier": 0.20065668976701218
+    },
+    {
+      "params": {
+        "C": 10.0
+      },
+      "mean_brier": 0.2012243815819485
+    },
+    {
+      "params": {
+        "C": 100.0
+      },
+      "mean_brier": 0.20110566754920764
+    },
+    {
+      "params": {
+        "C": 1000.0
+      },
+      "mean_brier": 0.2034600933478365
+    }
+  ],
+  "n_development_rows": 3750,
+  "seconds": 3.7,
+  "ran_at": "2026-12-11T23:47:06",
+  "git_commit": "bd16cb7"
+}

@@ -1,0 +1,10 @@
+name: r1_logreg
+question: Does a simple, explainable model beat the benchmark?
+model: logreg
+features: [bldgarea, lotarea, building_age, area_per_unit, numfloors, assesstot, zip, bldgclass, zip_median_price]
+params:
+  log_columns: [bldgarea, lotarea, assesstot]   # skew 13.4, 13.5, 13.3 on Jan-Jun
+tuning:
+  method: grid
+  grid:
+    C: [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]

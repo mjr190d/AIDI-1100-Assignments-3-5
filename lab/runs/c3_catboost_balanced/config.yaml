@@ -1,0 +1,11 @@
+name: c3_catboost_balanced
+comparison: C3 · class weights
+compares_to: r2_catboost
+changes: balanced class weights (tuned settings reused from r2_catboost)
+question: Does A3's "do nothing" about class balance give better probabilities?
+expected: "Worse Brier than R2, because class weights bend the probabilities, and the classes are already balanced (54% 1s)"
+model:  catboost
+features: [bldgarea, lotarea, building_age, area_per_unit, numfloors, assesstot, zip, bldgclass, zip_median_price]
+params_from: r2_catboost
+params:
+  class_weights: Balanced

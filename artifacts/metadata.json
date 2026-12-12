@@ -1,0 +1,37 @@
+{
+  "model_version": "r2_catboost-v1",
+  "run": "r2_catboost",
+  "model": "catboost",
+  "params": {
+    "depth": 6,
+    "learning_rate": 0.02551567703189131,
+    "l2_leaf_reg": 2.2378715314920634,
+    "iterations": 364
+  },
+  "training_dates": [
+    "2025-01-02",
+    "2025-06-30"
+  ],
+  "n_training_rows": 3750,
+  "pluto_version": "24v2",
+  "features": [
+    "bldgarea",
+    "lotarea",
+    "building_age",
+    "area_per_unit",
+    "numfloors",
+    "assesstot",
+    "zip",
+    "bldgclass",
+    "zip_median_price"
+  ],
+  "categorical": [
+    "zip",
+    "bldgclass"
+  ],
+  "decision_threshold": 0.5,
+  "cv_brier": 0.1861519743460861,
+  "cv_roc_auc": 0.7865301135847031,
+  "trained_on": "2026-12-11",
+  "git_commit": "bd16cb7"
+}

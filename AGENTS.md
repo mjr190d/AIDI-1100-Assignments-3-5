@@ -8,14 +8,14 @@ Course project for AIDI-1100 (instructor: Bipin). Given a Queens address and a p
 3. Find the current assignment below, then open **only** the stage contract its route names.
 
 ## Current focus
-**Assignment 3**: harness, research decisions, features. No model code. Submission: [`projects/assignment-3/A3.md`](projects/assignment-3/A3.md). Brief: [`projects/assignment-3/brief.md`](projects/assignment-3/brief.md).
-**Current stage: [02_design](harness/stages/02_design/CONTEXT.md)** (A3 done: check passes, submitted 2026-12-05. A4 not started; it begins at 03_build). Update this line when a stage ends.
+**Assignment 4**: training pipeline, experiments, hand-off to A5. Submission: [`projects/assignment-4/A4.md`](projects/assignment-4/A4.md). Brief: [`projects/assignment-4/brief.md`](projects/assignment-4/brief.md). A3 is submitted.
+**Current stage: [03_build](harness/stages/03_build/CONTEXT.md)** (started 2026-12-11. Built and run: pipeline, all experiments in `lab/runs/` (all 4 user guesses on record), user chose R2 CatBoost; final model + metadata + example in `artifacts/`; holdout scored ONCE (`lab/holdout/holdout.json`, locked; never rerun); SHAP + PSI in `lab/final/explain.json`. `uv run pytest`: 13 pass. Waiting on the user: Part 1 spec in their words; Part 4 results in their words. Then 04_validate in a fresh session). Update this line when a stage ends.
 
 ## Routes
 | Work | Stages, in order | Ends with |
 |---|---|---|
 | **A3** · framing, decisions, features | [01_understand](harness/stages/01_understand/CONTEXT.md) → [02_design](harness/stages/02_design/CONTEXT.md) | `uv run python harness/checks/a3_check.py` passes, then the user reads `A3.md` |
-| A4 · training pipeline, experiments | [03_build](harness/stages/03_build/CONTEXT.md) → [04_validate](harness/stages/04_validate/CONTEXT.md) | Not started |
+| **A4** · training pipeline, experiments | [03_build](harness/stages/03_build/CONTEXT.md) → [04_validate](harness/stages/04_validate/CONTEXT.md) | `uv run pytest` passes, then the user reads `A4.md` |
 | A5 · FastAPI serving, ETL | [03_build](harness/stages/03_build/CONTEXT.md) → [04_validate](harness/stages/04_validate/CONTEXT.md) | Not started |
 | Change the harness itself | [`harness/README.md`](harness/README.md) | `doc-check` skill |
 

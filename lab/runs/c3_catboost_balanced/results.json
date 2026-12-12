@@ -1,0 +1,54 @@
+{
+  "run": "c3_catboost_balanced",
+  "compares_to": "r2_catboost",
+  "mean_brier": 0.18897040706528168,
+  "std_brier": 0.005300486610783751,
+  "mean_roc_auc": 0.7846750411495909,
+  "folds": [
+    {
+      "test_month": 3,
+      "n_train": 1233,
+      "n_test": 581,
+      "dropped_repeat_lots": 6,
+      "brier": 0.1936820470874774,
+      "roc_auc": 0.7717258261933905
+    },
+    {
+      "test_month": 4,
+      "n_train": 1820,
+      "n_test": 624,
+      "dropped_repeat_lots": 5,
+      "brier": 0.19309744448678698,
+      "roc_auc": 0.7713884992987377
+    },
+    {
+      "test_month": 5,
+      "n_train": 2449,
+      "n_test": 640,
+      "dropped_repeat_lots": 22,
+      "brier": 0.18042265858964976,
+      "roc_auc": 0.8028978229403598
+    },
+    {
+      "test_month": 6,
+      "n_train": 3111,
+      "n_test": 607,
+      "dropped_repeat_lots": 32,
+      "brier": 0.18867947809721256,
+      "roc_auc": 0.792688016165876
+    }
+  ],
+  "best_params": {
+    "depth": 6,
+    "learning_rate": 0.02551567703189131,
+    "l2_leaf_reg": 2.2378715314920634,
+    "iterations": 364,
+    "class_weights": "Balanced"
+  },
+  "n_tuning_trials": 0,
+  "tuning_trials": [],
+  "n_development_rows": 3750,
+  "seconds": 5.3,
+  "ran_at": "2026-12-11T23:45:05",
+  "git_commit": "bd16cb7"
+}

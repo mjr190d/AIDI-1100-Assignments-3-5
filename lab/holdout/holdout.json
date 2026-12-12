@@ -1,0 +1,15 @@
+{
+  "model_version": "r2_catboost-v1",
+  "n_rows": 4144,
+  "share_1": 0.5308880308880309,
+  "model": {
+    "brier": 0.1786598395164288,
+    "roc_auc": 0.8068329124579124
+  },
+  "benchmark": {
+    "brier": 0.24915503389103388
+  },
+  "cv_brier_for_comparison": 0.1861519743460861,
+  "share_predicted_1": 0.5704633204633205,
+  "scored_at": "2026-12-11T23:50:44"
+}

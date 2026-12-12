@@ -10,3 +10,5 @@ __pycache__/
 .vscode/
 # local agent settings
 .claude/settings.local.json
+# catboost training logs
+catboost_info/

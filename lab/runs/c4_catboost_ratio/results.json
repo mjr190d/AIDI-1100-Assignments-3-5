@@ -1,0 +1,53 @@
+{
+  "run": "c4_catboost_ratio",
+  "compares_to": "r2_catboost",
+  "mean_brier": 0.18617805515094832,
+  "std_brier": 0.005692878669363186,
+  "mean_roc_auc": 0.7862619798099779,
+  "folds": [
+    {
+      "test_month": 3,
+      "n_train": 1233,
+      "n_test": 581,
+      "dropped_repeat_lots": 6,
+      "brier": 0.19192223700363426,
+      "roc_auc": 0.7761057911536708
+    },
+    {
+      "test_month": 4,
+      "n_train": 1820,
+      "n_test": 624,
+      "dropped_repeat_lots": 5,
+      "brier": 0.1913315546108923,
+      "roc_auc": 0.7697054698457222
+    },
+    {
+      "test_month": 5,
+      "n_train": 2449,
+      "n_test": 640,
+      "dropped_repeat_lots": 22,
+      "brier": 0.17841603925914318,
+      "roc_auc": 0.8022381078978721
+    },
+    {
+      "test_month": 6,
+      "n_train": 3111,
+      "n_test": 607,
+      "dropped_repeat_lots": 32,
+      "brier": 0.1830423897301235,
+      "roc_auc": 0.7969985503426462
+    }
+  ],
+  "best_params": {
+    "depth": 6,
+    "learning_rate": 0.02551567703189131,
+    "l2_leaf_reg": 2.2378715314920634,
+    "iterations": 364
+  },
+  "n_tuning_trials": 0,
+  "tuning_trials": [],
+  "n_development_rows": 3750,
+  "seconds": 5.3,
+  "ran_at": "2026-12-11T23:45:10",
+  "git_commit": "bd16cb7"
+}

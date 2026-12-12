@@ -1,0 +1,59 @@
+{
+  "model_version": "r2_catboost-v1",
+  "shap_on": "development (Jan-Jun 2025)",
+  "shap": [
+    {
+      "feature": "bldgarea",
+      "mean_abs_shap": 0.38959036075297676,
+      "value_vs_shap_spearman": 0.9729930566778484
+    },
+    {
+      "feature": "assesstot",
+      "mean_abs_shap": 0.3819809951310404,
+      "value_vs_shap_spearman": 0.970404221572582
+    },
+    {
+      "feature": "zip_median_price",
+      "mean_abs_shap": 0.3161988035925071,
+      "value_vs_shap_spearman": -0.9403609857624561
+    },
+    {
+      "feature": "lotarea",
+      "mean_abs_shap": 0.31426740693105676,
+      "value_vs_shap_spearman": 0.9713623214870644
+    },
+    {
+      "feature": "bldgclass",
+      "mean_abs_shap": 0.26458856965634603
+    },
+    {
+      "feature": "zip",
+      "mean_abs_shap": 0.11424817293102132
+    },
+    {
+      "feature": "building_age",
+      "mean_abs_shap": 0.08248511058005582,
+      "value_vs_shap_spearman": -0.8660120312449637
+    },
+    {
+      "feature": "numfloors",
+      "mean_abs_shap": 0.07071457599490277,
+      "value_vs_shap_spearman": 0.6241175011627303
+    },
+    {
+      "feature": "area_per_unit",
+      "mean_abs_shap": 0.04512808878321736,
+      "value_vs_shap_spearman": 0.5180329466209255
+    }
+  ],
+  "class_share": {
+    "development": 0.5413333333333333,
+    "holdout": 0.5308880308880309
+  },
+  "psi_jan_jun_vs_jul_dec": {
+    "zip_median_price": 0.2693690252362749,
+    "bldgarea": 0.0084155307848541,
+    "assesstot": 0.004141985479729242,
+    "building_age": 0.005771744315698266
+  }
+}

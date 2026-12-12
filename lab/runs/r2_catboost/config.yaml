@@ -1,0 +1,16 @@
+name: r2_catboost
+comparison: C1 · model family
+compares_to: r1_logreg
+changes: logistic regression -> CatBoost (same 9 features)
+question: Are non-linear effects worth the extra complexity?
+expected: "CatBoost gets a lower Brier than logistic regression, close to .2, because it can pick up non-linear effects"
+model: catboost
+features: [bldgarea, lotarea, building_age, area_per_unit, numfloors, assesstot, zip, bldgclass, zip_median_price]
+tuning:
+  method: optuna
+  n_trials: 50
+  space:
+    depth:         {type: int,   low: 3,    high: 8}
+    learning_rate: {type: float, low: 0.01, high: 0.3, log: true}
+    l2_leaf_reg:   {type: float, low: 1,    high: 10,  log: true}
+    iterations:    {type: int,   low: 100,  high: 800}

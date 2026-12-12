@@ -1,6 +1,6 @@
 # 03_build · Implement the decisions
 
-One job: build exactly what 02_design decided. Status: **not started** (A4, A5).
+One job: build exactly what 02_design decided. Status: **in progress** (A4, from 2026-12-11). A5 not started.
 
 ## Inputs
 - The decisions in the previous submission (`A3.md` for A4; `A3.md` + `A4.md` for A5) and the current brief.

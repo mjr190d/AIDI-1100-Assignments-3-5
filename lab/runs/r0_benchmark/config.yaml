@@ -1,0 +1,4 @@
+name: r0_benchmark
+question: What Brier score does knowing nothing about the house give? Every model must beat it.
+model: benchmark
+features: [bldgarea, lotarea, building_age, area_per_unit, numfloors, assesstot, zip, bldgclass, zip_median_price]

@@ -1,0 +1,48 @@
+{
+  "run": "r0_benchmark",
+  "compares_to": null,
+  "mean_brier": 0.24777511106058642,
+  "std_brier": 0.0003133677309369338,
+  "mean_roc_auc": 0.5,
+  "folds": [
+    {
+      "test_month": 3,
+      "n_train": 1233,
+      "n_test": 581,
+      "dropped_repeat_lots": 6,
+      "brier": 0.24811397593805395,
+      "roc_auc": 0.5
+    },
+    {
+      "test_month": 4,
+      "n_train": 1820,
+      "n_test": 624,
+      "dropped_repeat_lots": 5,
+      "brier": 0.24764491003501996,
+      "roc_auc": 0.5
+    },
+    {
+      "test_month": 5,
+      "n_train": 2449,
+      "n_test": 640,
+      "dropped_repeat_lots": 22,
+      "brier": 0.2480166442278337,
+      "roc_auc": 0.5
+    },
+    {
+      "test_month": 6,
+      "n_train": 3111,
+      "n_test": 607,
+      "dropped_repeat_lots": 32,
+      "brier": 0.24732491404143803,
+      "roc_auc": 0.5
+    }
+  ],
+  "best_params": {},
+  "n_tuning_trials": 0,
+  "tuning_trials": [],
+  "n_development_rows": 3750,
+  "seconds": 0.4,
+  "ran_at": "2026-12-11T19:49:52",
+  "git_commit": "bd16cb7"
+}

@@ -1,0 +1,14 @@
+name: c2_logreg_no_log
+comparison: C2 · preprocessing
+compares_to: r1_logreg
+changes: no log of bldgarea, lotarea, assesstot (everything else as r1_logreg)
+question: Was A3's choice to log the skewed columns right?
+expected: "Worse Brier than R1, because without the log a few huge lots dominate the fit" 
+model: logreg
+features: [bldgarea, lotarea, building_age, area_per_unit, numfloors, assesstot, zip, bldgclass, zip_median_price]
+params:
+  log_columns: []
+tuning:
+  method: grid
+  grid:
+    C: [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]

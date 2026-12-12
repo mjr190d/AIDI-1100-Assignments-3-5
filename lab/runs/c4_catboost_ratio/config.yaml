@@ -1,0 +1,9 @@
+name: c4_catboost_ratio
+comparison: C4 · feature set
+compares_to: r2_catboost
+changes: adds assess_to_zip_median = assesstot / zip_median_price (tuned settings reused from r2_catboost)
+question: Does "how pricey is this house for its ZIP" help?
+expected: "About the same as R2, because CatBoost can already combine assessed value and ZIP median on its own"
+model: catboost
+features: [bldgarea, lotarea, building_age, area_per_unit, numfloors, assesstot, zip, bldgclass, zip_median_price, assess_to_zip_median]
+params_from: r2_catboost
