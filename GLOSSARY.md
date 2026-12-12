@@ -75,3 +75,25 @@ _Avoid_: train set
 **Holdout period**:
 **Labelled sales** dated July–December 2025, used once for the final evaluation.
 _Avoid_: test set, validation set
+
+## Experiments
+
+**Run**:
+One experiment, defined by a `config.yaml` in `lab/runs/<run>/` with its `results.json` beside it. Named `r…` for base runs and `c…` for comparisons.
+_Avoid_: trial (that is one Optuna setting inside a run), job
+
+**Benchmark**:
+The run that always predicts the training share of `1`s. Every model must beat its Brier score.
+_Avoid_: baseline model, dummy
+
+**Comparison**:
+A run that changes one thing from the run it `compares_to`, with the user's `expected` line written before it runs.
+_Avoid_: test (that word is kept for the **Holdout period** and for `pytest`)
+
+**Chosen model**:
+The model the user picked from the comparisons (A4: `r2_catboost`), fitted on the whole **Development period** and saved in `artifacts/`.
+_Avoid_: best model, final model (in prose fine)
+
+**Saved example**:
+One **Lot** and date stored in `artifacts/example.json` with its raw inputs, features and prediction, so serving can prove it builds the same features.
+_Avoid_: test case, sample
