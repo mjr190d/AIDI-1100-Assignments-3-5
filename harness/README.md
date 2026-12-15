@@ -10,7 +10,7 @@ The files an agent reads before working on this project. Entry point: [`AGENTS.m
 | `stages/` | Four process stages, each a `CONTEXT.md` contract: inputs → process → outputs → check |
 | `checks/` | Scripts that end a stage. `a3_check.py` ends A3 |
 | `decisions/` | Short records of hard-to-reverse decisions (created when the first one is needed) |
-| [`references/lectures/`](references/lectures/README.md) | Instructor guidance: notes from Bipin's Nov 24, Nov 26 and Dec 1 lectures |
+| [`references/lectures/`](references/lectures/README.md) | Instructor guidance: notes from Bipin's Nov 10, 12, 24, 26 and Dec 1 lectures |
 | [`references/pluto-data-dictionary.md`](references/pluto-data-dictionary.md) | PLUTO 24v2 columns, converted from the PDF |
 | `../.claude/skills/` | Skills (below) |
 

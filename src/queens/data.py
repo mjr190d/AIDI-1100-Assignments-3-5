@@ -21,14 +21,25 @@ MIN_PRICE = 10_000
 CATEGORIES = ("01", "02", "03")  # one- to three-family homes
 
 
+SALES_RENAME = {
+    "BLOCK": "block", "LOT": "lot", "SALE PRICE": "price", "SALE DATE": "date",
+    "BUILDING CLASS CATEGORY": "category", "ADDRESS": "address",
+}
+
+
+def read_sales_workbook(year: int) -> pd.DataFrame:
+    """One year's workbook as recorded: columns renamed, values not parsed yet.
+
+    The A5 ETL checks the values itself, so a bad date is rejected instead of crashing.
+    """
+    df: pd.DataFrame = pd.read_excel(RAW / f"{year}_queens.xlsx", header=6)  # header: row 7
+    df.columns = [SALES_RENAME.get(" ".join(str(c).split()), str(c)) for c in df.columns]
+    return df.loc[:, list(SALES_RENAME.values())]
+
+
 def load_sales(year: int) -> pd.DataFrame:
     """One year's Department of Finance Queens sales workbook."""
-    df = pd.read_excel(RAW / f"{year}_queens.xlsx", header=6)  # header is on row 7
-    df.columns = [" ".join(str(c).split()) for c in df.columns]
-    df = df.rename(columns={
-        "BLOCK": "block", "LOT": "lot", "SALE PRICE": "price", "SALE DATE": "date",
-        "BUILDING CLASS CATEGORY": "category", "ADDRESS": "address",
-    })[["block", "lot", "price", "date", "category", "address"]]
+    df = read_sales_workbook(year)
     df["date"] = pd.to_datetime(df["date"])
     return df
 

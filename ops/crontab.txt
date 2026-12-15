@@ -1,0 +1,14 @@
+# Scheduled import (A5 Part 2). Install with `crontab ops/crontab.txt` (edit the path first).
+#
+# What changes, and what the import does:
+# - Sales workbooks: Finance publishes new Queens sales monthly. Drop the new
+#   data/raw/<year>_queens.xlsx in place; the next run reloads all sales, so new ZIP
+#   medians reach /predict with no other change.
+# - PLUTO: a new release (e.g. 25v1) a few times a year. Update PLUTO_CSV and
+#   PLUTO_VERSION in src/queens/data.py; the run reloads lots and every response
+#   then carries the new pluto_version. The model is NOT retrained (A5 exclusion).
+# - Each run replaces lots, sales and rejects in one transaction, so a run that fails
+#   halfway leaves yesterday's data, and a rerun never duplicates rows.
+#
+# m h dom mon dow   command
+0 3 2 * *   cd /path/to/aidi1100-project && uv run python -m queens.etl >> data/etl.log 2>&1

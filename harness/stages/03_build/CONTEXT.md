@@ -1,6 +1,6 @@
 # 03_build · Implement the decisions
 
-One job: build exactly what 02_design decided. Status: A4 **done** (2026-12-11 → 12). A5 **not started**.
+One job: build exactly what 02_design decided. Status: A4 **done** (2026-12-11 → 12). A5 **in progress** (2026-12-15: ETL, lookup, /predict and tests built; spec with the user).
 
 ## Inputs
 - The decisions in the previous submission (`A3.md` for A4; `A3.md` + `A4.md` for A5) and the current brief.

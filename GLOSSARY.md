@@ -57,7 +57,7 @@ _Avoid_: training example
 ## Prediction
 
 **Request**:
-What the model receives in A5: an address and a **Proposed sale date**. Nothing else.
+What `/predict` receives in A5: an address (or a **BBL**, the way out of an ambiguous address) and a **Proposed sale date**. Nothing else.
 _Avoid_: query, input row
 
 **Proposed sale date**:
@@ -97,3 +97,17 @@ _Avoid_: best model, final model (in prose fine)
 **Saved example**:
 One **Lot** and date stored in `artifacts/example.json` with its raw inputs, features and prediction, so serving can prove it builds the same features.
 _Avoid_: test case, sample
+
+## Serving
+
+**Data contract**:
+The rules a record must pass before the import loads it, e.g. a 10-digit Queens **BBL**, a five-digit **PLUTO ZIP**, a parseable **Sale date**, a non-negative **Sale price**. Set in `queens.etl`.
+_Avoid_: validation (fine in prose), schema (that is the table's columns and types)
+
+**Rejected record**:
+A record that broke the **Data contract**. It goes to the `rejects` table with its reason, never into `lots` or `sales`.
+_Avoid_: error row, bad data (fine in prose)
+
+**Feature parity**:
+The features the serving path builds for the **Saved example** equal the ones training built, exactly.
+_Avoid_: consistency check
