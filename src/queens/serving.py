@@ -40,6 +40,23 @@ class TooFewComparisonSales(Exception):
     pass
 
 
+class NotAHome(Exception):
+    pass
+
+
+# PLUTO building classes of the Development period's sales (A5 home-only rule):
+# A* one-family, B* two-family, C0 three-family, S0-S2 house with a store.
+# Not covered: vacant land (V*), C1+ (four or more families), offices, factories, etc.
+HOME_CLASS_PREFIXES = ("A", "B")
+HOME_CLASSES = {"C0", "S0", "S1", "S2"}
+
+
+def is_home(bldgclass) -> bool:
+    if not isinstance(bldgclass, str):
+        return False
+    return bldgclass.startswith(HOME_CLASS_PREFIXES) or bldgclass in HOME_CLASSES
+
+
 @dataclass
 class Prediction:
     bbl: str
@@ -114,6 +131,11 @@ class Server:
 
     # 4. predict
     def predict(self, lot: dict, proposed: date) -> Prediction:
+        if not is_home(lot["bldgclass"]):
+            cls = lot["bldgclass"] if isinstance(lot["bldgclass"], str) else "unknown"
+            raise NotAHome(
+                f"Lot {lot['bbl']} is building class {cls}, not a one- to three-family home "
+                "(PLUTO classes A, B, C0, S0-S2). The model only covers those homes.")
         feats, comps = self.features(lot, proposed)
         if len(comps) < MIN_COMPS:
             raise TooFewComparisonSales(

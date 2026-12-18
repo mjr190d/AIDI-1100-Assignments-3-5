@@ -123,6 +123,12 @@ def test_other_supported_formats_find_the_same_lot(client, body):
     ({"address": "84 Nassau Road, Queens, NY 11021", "proposed_sale_date": "2025-03-15"}, 422,
      "Only 1 comparison sales in ZIP 11021 before 2025-03-15; at least 20 are needed for a "
      "fair median."),
+    ({"address": "25-01 Jackson Avenue, Queens, NY 11101", "proposed_sale_date": "2025-03-15"},
+     422, "Lot 4000790030 is building class O4, not a one- to three-family home "
+     "(PLUTO classes A, B, C0, S0-S2). The model only covers those homes."),
+    ({"bbl": "4001350135", "proposed_sale_date": "2025-03-15"}, 422,
+     "Lot 4001350135 is building class V0, not a one- to three-family home "
+     "(PLUTO classes A, B, C0, S0-S2). The model only covers those homes."),
     ({"bbl": "4999999999", "proposed_sale_date": "2025-03-15"}, 404,
      "No Queens lot has BBL 4999999999. Check the borough, block and lot."),
     ({"address": "70-03 Woodside Ave", "bbl": "4013100090", "proposed_sale_date": "2025-03-15"},
@@ -132,6 +138,16 @@ def test_other_supported_formats_find_the_same_lot(client, body):
 def test_problem_requests(client, body, status, detail):
     r = client.post("/predict", json=body)
     assert (r.status_code, r.json()) == (status, {"detail": detail})
+
+
+def test_home_rule_covers_the_training_sales():
+    """The rule keeps every Development-period class except vacant land (V0): 3,733 of 3,750."""
+    from queens.serving import is_home
+    t = pd.read_parquet(ROOT / "data" / "processed" / "labelled.parquet")
+    dev = t[t["period"] == "development"]
+    kept = dev["bldgclass"].map(is_home)
+    assert (int(kept.sum()), len(dev)) == (3733, 3750)
+    assert set(dev.loc[~kept, "bldgclass"]) == {"V0"}
 
 
 def test_app_survives_errors(client):

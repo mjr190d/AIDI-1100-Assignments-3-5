@@ -4,7 +4,8 @@
     curl -X POST localhost:8000/predict -H 'content-type: application/json' \
          -d '{"address": "70-03 Woodside Ave, Queens, NY 11377", "proposed_sale_date": "2025-03-15"}'
 
-Errors (A5.md Part 1): 404 no lot, 409 several lots, 422 bad date / too few comparison sales.
+Errors (A5.md Part 1): 404 no lot, 409 several lots, 422 bad date / not a home /
+too few comparison sales.
 """
 
 import re
@@ -16,7 +17,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from queens.serving import AmbiguousAddress, LotNotFound, Server, TooFewComparisonSales
+from queens.serving import (AmbiguousAddress, LotNotFound, NotAHome, Server,
+                            TooFewComparisonSales)
 
 # Sales cover 2024-25, so a 12-month Comparison window is full from 2025-01-01. After
 # 2026-06-30 the window would hold under half a year of sales.
@@ -113,6 +115,6 @@ def predict(req: PredictRequest):
         raise HTTPException(404, str(e))
     except AmbiguousAddress as e:
         raise HTTPException(409, str(e))
-    except TooFewComparisonSales as e:
+    except (NotAHome, TooFewComparisonSales) as e:
         raise HTTPException(422, str(e))
     return PredictResponse(**{**p.__dict__, "prob_above_median": round(p.prob_above_median, 4)})
